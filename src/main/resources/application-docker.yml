@@ -1,0 +1,8 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/smartgen
+  flyway:
+    url: jdbc:postgresql://postgres:5432/smartgen
+
+ai-service:
+  base-url: http://stocksense-ai:8000

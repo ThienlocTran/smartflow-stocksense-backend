@@ -1,0 +1,44 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: stocksense-backend
+
+  datasource:
+    url: jdbc:postgresql://localhost:5450/smartgen
+    username: app_user
+    password: app_pass
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        default_schema: app
+    show-sql: false
+
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://localhost:5450/smartgen
+    user: admin
+    password: secret
+    schemas: app, ai
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+ai-service:
+  base-url: http://localhost:8000
+
+logging:
+  file:
+    name: logs/stocksense.log
+  level:
+    com.stocksense: INFO
+    org.springframework.security: WARN
+    org.hibernate.SQL: WARN
+  pattern:
+    console: "%d{HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger{36} - %msg%n"
